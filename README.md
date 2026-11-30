@@ -45,6 +45,7 @@ docker run -d \
   --restart unless-stopped \
   --env-file .env \
   -v app-hub-data:/app/data \
+  --mount type=bind,src=/var/lib/portfolio-visits,dst=/run/portfolio-visits,readonly \
   -p 3000:8080 \
   app-hub:latest
 ```
@@ -80,6 +81,7 @@ sudo docker run -d \
   --restart unless-stopped \
   --env-file .env \
   -v app-hub-data:/app/data \
+  --mount type=bind,src=/var/lib/portfolio-visits,dst=/run/portfolio-visits,readonly \
   -p 3000:8080 \
   app-hub:latest
 ```
@@ -93,3 +95,16 @@ Los accesos están en el array `services` de `src/main.ts`.
 Configura `CLOUD_SECURITY_TOKEN` en Nube y usa exactamente el mismo valor como `NUBE_SECURITY_TOKEN` en el Hub. `NUBE_SECURITY_URL` debe apuntar al endpoint `/api/internal/security` de Nube. El endpoint no acepta usuarios ni contraseñas, sólo el token interno.
 
 Para Diamilo configura `DIAMILO_SECURITY_TOKEN` en ambos contenedores y `DIAMILO_SECURITY_URL` en el Hub. Puede ser un token distinto al de Nube y es lo recomendado.
+
+
+## Visitas al portafolio
+
+Entra al Hub y abre [Visitas al portafolio](https://hub.camiska.lat/#visitas).
+El resumen incluye los totales diarios, las páginas más vistas y las últimas 100
+navegaciones con hora de Bogotá, ruta, tipo estimado de dispositivo y código
+diario de navegador. El portafolio publica el informe cada minuto en un directorio
+privado del servidor. Monta ese directorio como solo lectura según el ejemplo
+de Docker una vez activado el exportador del portafolio. El panel requiere una
+sesión del Hub y su respuesta lleva `Cache-Control: no-store`.
+
+Para probar la imagen construida, ejecuta `bash tests/portfolio-visits.sh app-hub:latest`.

@@ -1,4 +1,5 @@
 import "./styles.css";
+import { iniciarVisitas } from "./visitas";
 
 type IconName = "cloud" | "target" | "arrow";
 
@@ -208,6 +209,16 @@ document.querySelector<HTMLDivElement>("#root")!.innerHTML = `
       ${services.map(serviceCard).join("")}
     </section>
 
+    <section class="security" id="visitas" aria-labelledby="titulo-visitas">
+      <div class="section-title">
+        <h2 id="titulo-visitas">Visitas al portafolio</h2>
+        <button class="refresh-button" id="actualizar-visitas" type="button">Actualizar</button>
+      </div>
+      <p>Cada navegador recibe un código anónimo que cambia cada día. El informe se genera cada minuto.</p>
+      <p id="estado-visitas" role="status">Cargando visitas…</p>
+      <div id="informe-visitas"></div>
+    </section>
+
     <section class="security" aria-labelledby="security-title">
       <div class="section-title">
         <div>
@@ -225,6 +236,7 @@ document.querySelector<HTMLDivElement>("#root")!.innerHTML = `
 
 document.querySelector<HTMLButtonElement>("#refresh-security")!.addEventListener("click", loadSecurity);
 void loadSecurity();
+iniciarVisitas();
 
 let installPrompt: InstallPromptEvent | null = null;
 const installButton = document.querySelector<HTMLButtonElement>("#install-button")!;

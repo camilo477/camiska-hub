@@ -429,6 +429,16 @@ const server = createServer(async (request, response) => {
       return;
     }
 
+    if (request.method === "GET" && pathname === "/api/portfolio-visits") {
+      try {
+        const report = await readFile("/run/portfolio-visits/informe.json", "utf8");
+        json(request, response, 200, JSON.parse(report));
+      } catch {
+        json(request, response, 503, { error: "Informe de visitas no disponible" });
+      }
+      return;
+    }
+
     if (request.method === "GET" && pathname === "/api/security") {
       const [nube, diamilo] = await Promise.all([
         fetchExternalSecurity(nubeSecurityUrl, nubeSecurityToken, "Nube"),
